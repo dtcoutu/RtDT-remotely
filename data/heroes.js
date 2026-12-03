@@ -6,6 +6,8 @@ const archwright = {
   expansion: "alliances",
   banner: "Place a battlement on any space or move a battlement up to 2 spaces.",
   move: 3,
+  warrior: 7,
+  spirit: 1,
   virtues: [
     {
       id: "base-virtue-1",
@@ -64,6 +66,8 @@ const brutal_warlord = {
   expansion: "base",
   banner: 'Gain 5 <img src="/icons/warrior.png" title="warrior" alt="warrior" width="22" height="22" />',
   move: 3,
+  warrior: 7,
+  spirit: 1,
   virtues: [
     {
       id: "base-virtue-1",
@@ -125,6 +129,8 @@ const clever_tinkerer = {
   expansion: "expeditions",
   banner: "Gain 1 gear",
   move: 3,
+  warrior: 7,
+  spirit: 1,
   virtues: [
     {
       id: "base-virtue-1",
@@ -181,6 +187,8 @@ const devious_swindler = {
   expansion: "covenant",
   banner: "Roll the haggle die and gain the result",
   move: 3,
+  warrior: 7,
+  spirit: 1,
   virtues: [
     {
       id: "base-virtue-1",
@@ -234,7 +242,7 @@ const enlightened_ascetic = {
   expansion: "expeditions",
   banner: "Remove a skull up to a number of spaces away from you equal to how many virtues you have.",
   move: 3,
-  warriors: 0,
+  warrior: 0,
   spirit: 1,
   virtues: [
     {
@@ -293,6 +301,8 @@ const haunted_recluse = {
   expansion: "alliances",
   banner: "Move 1 skull from any building to any other building with 2 or fewer skulls",
   move: 3,
+  warrior: 7,
+  spirit: 1,
   virtues: [
     {
       id: "base-virtue-1",
@@ -355,6 +365,8 @@ const orphaned_scion = {
   expansion: "base",
   banner: 'Gain 1 <img src="/icons/spirit.png" title="spirit" alt="spirit" width="20" height="22" />',
   move: 3,
+  warrior: 7,
+  spirit: 1,
   virtues: [
     {
       id: "base-virtue-1",
@@ -415,6 +427,8 @@ const relentless_warden = {
   expansion: "covenant",
   banner: "If your quarry token is not on a foe, place it on a foe. Otherwise, move your quarry up to 2 spaces.",
   move: 3,
+  warrior: 7,
+  spirit: 1,
   virtues: [
     {
       id: "base-virtue-1",
@@ -472,6 +486,8 @@ const reverent_astromancer = {
   expansion: "covenant",
   banner: "Remove a skull on or adjacent to your space",
   move: 3,
+  warrior: 7,
+  spirit: 1,
   virtues: [
     {
       id: "base-virtue-1",
@@ -529,6 +545,8 @@ const relic_hunter = {
   expansion: "base",
   banner: "Gain 1 potion",
   move: 3,
+  warrior: 7,
+  spirit: 1,
   virtues: [
     {
       id: "base-virtue-1",
@@ -585,6 +603,8 @@ const spymaster = {
   expansion: "base",
   banner: "Place your hero on any space in your current kingdom",
   move: 4,
+  warrior: 7,
+  spirit: 1,
   virtues: [
     {
       id: "base-virtue-1",
@@ -645,6 +665,8 @@ const undaunted_ageis = {
   banner:
     'For each corruption you have, gain 3 <img src="/icons/warrior.png" title="warrior" alt="warrior" width="22" height="22" />. You may spend 10 Warrior to remove one of your corruptions.',
   move: 3,
+  warrior: 7,
+  spirit: 1,
   virtues: [
     {
       id: "base-virtue-1",

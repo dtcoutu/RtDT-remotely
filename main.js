@@ -40,27 +40,29 @@ function resetGame() {
 }
 
 function startGame() {
-  if ((!heroModel.valid()) || (gameStateModel.expansion === '')) {
-    alert('You must select a hero, a home kingdom, and indicate any expansion usage.');
+  if (!heroModel.valid() || gameStateModel.expansion === "") {
+    alert("You must select a hero, a home kingdom, and indicate any expansion usage.");
     return;
   }
 
   if (!enemiesModel.valid()) {
-    alert('You must select an enemy for each level.');
+    alert("You must select an enemy for each level.");
     return;
   }
 
   if (!expansionModel.valid()) {
     if (expansionModel.isAlliances()) {
-      alert('All guilds must have a region set and they must be unique.');
+      alert("All guilds must have a region set and they must be unique.");
       return;
     } else if (expansionModel.isCovenant()) {
-      alert('All monument regions must have a unique monument assigned.');
+      alert("All monument regions must have a unique monument assigned.");
       return;
     }
   }
 
-  gameStateModel.started = 'true';
+  countersModel.begin(heroModel);
+
+  gameStateModel.started = "true";
 
   pageUpdate();
 }
@@ -83,12 +85,12 @@ function initializeComponents() {
 export function setup() {
   initializeComponents();
 
-  document.getElementById('game-initializers').addEventListener('click', (e) => {
-    if (e.target.dataset.action === 'start') {
+  document.getElementById("game-initializers").addEventListener("click", (e) => {
+    if (e.target.dataset.action === "start") {
       startGame();
     }
 
-    if (e.target.dataset.action === 'reset') {
+    if (e.target.dataset.action === "reset") {
       resetGame();
     }
   });
