@@ -1,15 +1,7 @@
 import { Storable } from "./Storable.js";
 
 export class Metadata extends Storable {
-  static ALLOWED_TYPES = [
-    'BEAST',
-    'HUMANOID',
-    'MAGIC',
-    'MELEE',
-    'STEALTH',
-    'UNDEAD',
-    'Wild'
-  ]
+  static ALLOWED_TYPES = ["BEAST", "HUMANOID", "MAGIC", "MELEE", "STEALTH", "UNDEAD", "Wild"];
 
   static #instance = null;
 
@@ -40,15 +32,15 @@ export class Metadata extends Storable {
   }
 
   addListener() {
-    document.getElementById('advantages').addEventListener('click', (e) => {
-      if (e.target.dataset.action === 'highlight') {
+    document.getElementById("advantages").addEventListener("click", (e) => {
+      if (e.target.dataset.action === "highlight") {
         const type = e.target.dataset.type;
 
-        if (e.target.classList.contains('highlight')) {
-          e.target.classList.remove('highlight');
+        if (e.target.classList.contains("highlight")) {
+          e.target.classList.remove("highlight");
           this.removeHighlights(type);
         } else {
-          e.target.classList.add('highlight');
+          e.target.classList.add("highlight");
           this.applyHighlights(type);
         }
       }
@@ -58,26 +50,26 @@ export class Metadata extends Storable {
   applyHighlights(type) {
     const data = this.#getDataFromType(type);
 
-    data.forEach(item => {
-      const element = document.getElementById(item.type + '-' + item.id);
-      element.classList.add('highlight');
+    data.forEach((item) => {
+      const element = document.getElementById(item.type + "-" + item.id);
+      element.classList.add("highlight");
     });
 
-    document.querySelectorAll('.enemy-trait-' + type).forEach(element => {
-      element.classList.add('highlight-enemy');
+    document.querySelectorAll(".enemy-trait-" + type).forEach((element) => {
+      element.classList.add("highlight-enemy");
     });
   }
 
   removeHighlights(type) {
     const data = this.#getDataFromType(type);
 
-    data.forEach(item => {
-      const element = document.getElementById(item.type + '-' + item.id);
-      element.classList.remove('highlight');
+    data.forEach((item) => {
+      const element = document.getElementById(item.type + "-" + item.id);
+      element.classList.remove("highlight");
     });
 
-    document.querySelectorAll('.enemy-trait-' + type).forEach(element => {
-      element.classList.remove('highlight-enemy');
+    document.querySelectorAll(".enemy-trait-" + type).forEach((element) => {
+      element.classList.remove("highlight-enemy");
     });
   }
 
@@ -88,42 +80,42 @@ export class Metadata extends Storable {
       return;
     }
 
-    if (system.advantage) {
-      const index = this.advantageHighlights[system.advantage].findIndex(i => i.id === source.id);
+    for (const { advantage, amount } of this.#advantagesOf(system)) {
+      const index = this.advantageHighlights[advantage].findIndex((i) => i.id === source.id);
 
       // Only process new entries.
       if (index === -1) {
-        this.advantageHighlights[system.advantage].push({
+        this.advantageHighlights[advantage].push({
           type: source.type,
-          id: source.id
+          id: source.id,
         });
 
-        if (system.amount) {
-          this.advantageCounters[system.advantage] += system.amount;
+        if (amount) {
+          this.advantageCounters[advantage] += amount;
         }
       }
     }
 
     if (system.endOfTurn) {
-      const index = this.endOfTurn.findIndex(entry => entry.id === source.id);
+      const index = this.endOfTurn.findIndex((entry) => entry.id === source.id);
 
       // Only process new entries.
       if (index === -1) {
         this.endOfTurn.push({
           type: source.type,
-          id: source.id
+          id: source.id,
         });
       }
     }
 
     if (system.endOfMonth) {
-      const index = this.endOfMonth.findIndex(entry => entry.id === source.id);
+      const index = this.endOfMonth.findIndex((entry) => entry.id === source.id);
 
       // Only procxess new entries.
       if (index === -1) {
         this.endOfMonth.push({
           type: source.type,
-          id: source.id
+          id: source.id,
         });
       }
     }
@@ -143,29 +135,31 @@ export class Metadata extends Storable {
       return;
     }
 
-    if (system.advantage) {
-      const specificAdvantageHighlights = this.advantageHighlights[system.advantage];
-      const index = specificAdvantageHighlights.findIndex(i => i.id === source.id);
+    for (const { advantage, amount } of this.#advantagesOf(system)) {
+      const specificAdvantageHighlights = this.advantageHighlights[advantage];
+      const index = specificAdvantageHighlights.findIndex((i) => i.id === source.id);
 
-      specificAdvantageHighlights.splice(index, 1);
+      if (index !== -1) {
+        specificAdvantageHighlights.splice(index, 1);
 
-      if (system.amount) {
-        this.advantageCounters[system.advantage] -= system.amount;
+        if (amount) {
+          this.advantageCounters[advantage] -= amount;
+        }
       }
     }
 
     if (system.endOfTurn) {
-      const index = this.endOfTurn.findIndex(entry => entry.id === source.id);
+      const index = this.endOfTurn.findIndex((entry) => entry.id === source.id);
       this.endOfTurn.splice(index, 1);
     }
 
     if (system.endOfMonth) {
-      const index = this.endOfMonth.findIndex(entry => entry.id === source.id);
+      const index = this.endOfMonth.findIndex((entry) => entry.id === source.id);
       this.endOfMonth.splice(index, 1);
     }
 
     if (system.spells) {
-      const index = this.allowedSpells.findIndex(entry => entry === system.spells);
+      const index = this.allowedSpells.findIndex((entry) => entry === system.spells);
       this.allowedSpells.splice(index, 1);
     }
 
@@ -177,18 +171,24 @@ export class Metadata extends Storable {
     return this.allowedSpells.length > 0;
   }
 
+  #advantagesOf(system) {
+    if (system.advantages) return system.advantages;
+    if (system.advantage) return [{ advantage: system.advantage, amount: system.amount }];
+    return [];
+  }
+
   #getDataFromType(type) {
     if (Metadata.ALLOWED_TYPES.includes(type)) {
       return this.advantageHighlights[type];
-    } else if (type === 'endOfTurn') {
+    } else if (type === "endOfTurn") {
       return this.endOfTurn;
-    } else if (type === 'endOfMonth') {
+    } else if (type === "endOfMonth") {
       return this.endOfMonth;
     }
   }
 
   get storageKey() {
-    return 'metadata';
+    return "metadata";
   }
 
   toJSON() {
@@ -197,23 +197,23 @@ export class Metadata extends Storable {
       advantageHighlights: this.advantageHighlights,
       endOfTurn: this.endOfTurn,
       endOfMonth: this.endOfMonth,
-      allowedSpells: this.allowedSpells
-    }
+      allowedSpells: this.allowedSpells,
+    };
   }
 
   start() {
-    document.getElementById('advantages').classList.remove('hidden');
+    document.getElementById("advantages").classList.remove("hidden");
 
     if (this.allowedSpells.length > 0) {
-      document.getElementById('spell-cards').classList.remove('hidden');
+      document.getElementById("spell-cards").classList.remove("hidden");
     }
   }
 
   render() {
     this.start();
 
-    Metadata.ALLOWED_TYPES.forEach(type => {
-      const elementId = type.toLowerCase() + '-counter';
+    Metadata.ALLOWED_TYPES.forEach((type) => {
+      const elementId = type.toLowerCase() + "-counter";
       document.getElementById(elementId).innerHTML = this.advantageCounters[type];
     });
   }
@@ -221,7 +221,7 @@ export class Metadata extends Storable {
   reset() {
     this.advantageCounters = {};
     this.advantageHighlights = {};
-    Metadata.ALLOWED_TYPES.forEach(type => {
+    Metadata.ALLOWED_TYPES.forEach((type) => {
       this.advantageCounters[type] = 0;
       this.advantageHighlights[type] = [];
     });
@@ -232,7 +232,7 @@ export class Metadata extends Storable {
 
     this.updateStorage();
 
-    document.getElementById('advantages').classList.add('hidden');
-    document.getElementById('spell-cards').classList.add('hidden');
+    document.getElementById("advantages").classList.add("hidden");
+    document.getElementById("spell-cards").classList.add("hidden");
   }
 }

@@ -271,7 +271,9 @@ const enlightened_ascetic = {
       type: "virtue",
       description: "You make lock this virtue to gain +1 Wild Advantage for each virtue you have (including this one).",
       permanent: false,
-      system: {},
+      system: {
+        advantage: "Wild",
+      },
     },
     {
       id: "additional-virtue-2",
@@ -289,6 +291,65 @@ const enlightened_ascetic = {
         'Prevent up to 1 <img src="/icons/warrior.png" title="warrior" alt="warrior" width="22" height="22" /> loss per battle card for each virtue you have.',
       permanent: false,
       system: {},
+    },
+  ],
+};
+
+const grizzled_mariner = {
+  id: "grizzled_mariner",
+  name: "Grizzled Mariner",
+  color: "sea-blue", // TODO: confirm
+  summary: "",
+  expansion: "expeditions",
+  banner: "Move the Brinewraith up to 3 spaces",
+  move: 3,
+  warrior: 7,
+  spirit: 1,
+  virtues: [
+    {
+      id: "base-virtue-1",
+      name: "commanding",
+      type: "virtue",
+      description: "You can take your heroic action as if you were in the Brinewraith's space.",
+      permanent: true,
+      system: {},
+    },
+    {
+      id: "base-virtue-2",
+      name: "seasoned",
+      type: "virtue",
+      description: "+1 Wild Advantage when you Battle on or adjacent to a river or lake space",
+      permanent: true,
+      system: {
+        advantage: "Wild",
+      },
+    },
+    {
+      id: "additional-virtue-1",
+      name: "accursed",
+      type: "virtue",
+      description: "Once per turn, remove all skulls from a space the Brinewraith enters.",
+      permanent: false,
+      system: {},
+    },
+    {
+      id: "additional-virtue-2",
+      name: "marauding",
+      type: "virtue",
+      description:
+        'After you take your Banner action, gain 6 <img src="/icons/warrior.png" title="warrior" alt="warrior" width="22" height="22" />, 1 <img src="/icons/spirit.png" title="spirit" alt="spirit" width="20" height="22" />, 1 gear, or 1 potion.',
+      permanent: false,
+      system: {},
+    },
+    {
+      id: "additional-virtue-3",
+      name: "ruthless",
+      type: "virtue",
+      description: "+1 Wild Advantage and +1 UNDEAD Advantage when you use your Commanding virtue",
+      permanent: false,
+      system: {
+        advantages: [{ advantage: "Wild" }, { advantage: "UNDEAD" }],
+      },
     },
   ],
 };
