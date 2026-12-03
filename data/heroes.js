@@ -124,8 +124,8 @@ const brutal_warlord = {
 const clever_tinkerer = {
   id: "clever-tinkerer",
   name: "Clever Tinkerer",
-  color: "gray", // TODO: confirm
-  summary: "",
+  color: "gray",
+  summary: "Works with gear and can improve them.",
   expansion: "expeditions",
   banner: "Gain 1 gear",
   move: 3,
@@ -237,8 +237,8 @@ const devious_swindler = {
 const enlightened_ascetic = {
   id: "enlightened-ascetic",
   name: "Enlightened Ascetic",
-  color: "violet", //TODO: confirm
-  summary: "",
+  color: "violet",
+  summary: "Has more available vitures that applify abilities, but avoids Treasures.",
   expansion: "expeditions",
   banner: "Remove a skull up to a number of spaces away from you equal to how many virtues you have.",
   move: 3,
@@ -298,8 +298,8 @@ const enlightened_ascetic = {
 const grizzled_mariner = {
   id: "grizzled_mariner",
   name: "Grizzled Mariner",
-  color: "sea-blue", // TODO: confirm
-  summary: "",
+  color: "seagreen",
+  summary: "Has a companion ship that they can act through.",
   expansion: "expeditions",
   banner: "Move the Brinewraith up to 3 spaces",
   move: 3,
@@ -421,8 +421,8 @@ const haunted_recluse = {
 const jocular_druid = {
   id: "jocular-druid",
   name: "Jocular Druid",
-  color: "brown",
-  summary: "",
+  color: "sienna",
+  summary: "Has a strong connection to their champion terrain.",
   expansion: "expeditions",
   banner: "Change your space to any terrain type until the end of your turn",
   move: 3,
