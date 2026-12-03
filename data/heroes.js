@@ -418,6 +418,65 @@ const haunted_recluse = {
   ],
 };
 
+const jocular_druid = {
+  id: "jocular-druid",
+  name: "Jocular Druid",
+  color: "brown",
+  summary: "",
+  expansion: "expeditions",
+  banner: "Change your space to any terrain type until the end of your turn",
+  move: 3,
+  warrior: 7,
+  spirit: 1,
+  vitures: [
+    {
+      id: "base-virtue-1",
+      name: "mesmerizing",
+      type: "virtue",
+      description: "You may spend your moves to move foes in your current kingdom.",
+      permanent: true,
+      system: {},
+    },
+    {
+      id: "base-virtue-2",
+      name: "empowered",
+      type: "virtue",
+      description: "+1 Wild Advantage to your champion terrain",
+      permanent: true,
+      system: {
+        advantage: "Wild",
+      },
+    },
+    {
+      id: "additional-virtue-1",
+      name: "attuned",
+      type: "virtue",
+      description:
+        'When you Reinforce in your champion terrain, spend 2 less <img src="/icons/spirit.png" title="spirit" alt="spirit" width="20" height="22" />.',
+      permanent: false,
+      system: {},
+    },
+    {
+      id: "additional-virtue-2",
+      name: "gregarious",
+      type: "virtue",
+      description:
+        'If you end your turn in your champion terrain, gain 6 <img src="/icons/warrior.png" title="warrior" alt="warrior" width="22" height="22" /> and 1 potion.',
+      permanent: false,
+      system: {},
+    },
+    {
+      id: "additional-virtue-3",
+      name: "mystical",
+      type: "virtue",
+      description:
+        "After you take a heroic action in your champion terrain, place yourself in any space with your champion terrain.",
+      permanent: false,
+      system: {},
+    },
+  ],
+};
+
 const orphaned_scion = {
   id: "orphaned-scion",
   name: "Orphaned Scion",
