@@ -11,7 +11,7 @@ const archwright = {
   virtues: [
     {
       id: "base-virtue-1",
-      name: "innovative",
+      name: "Innovative",
       type: "virtue",
       description: "+1 BEAST Advantage",
       permanent: true,
@@ -22,7 +22,7 @@ const archwright = {
     },
     {
       id: "base-virtue-2",
-      name: "clever",
+      name: "Clever",
       type: "virtue",
       description: "Battlements give you +2 Wild Advantages (instead of +1).",
       permanent: true,
@@ -32,7 +32,7 @@ const archwright = {
     },
     {
       id: "additional-virtue-1",
-      name: "wily",
+      name: "Wily",
       type: "virtue",
       description: "Battlements give you Advantages when you Quest (in addition to when you Battle).",
       active: false,
@@ -40,7 +40,7 @@ const archwright = {
     },
     {
       id: "additional-virtue-2",
-      name: "tactical",
+      name: "Tactical",
       type: "virtue",
       description:
         "While on a battlement, you can Battle a foe on an adjacent space. (Terrain advantages use the space you are on.)",
@@ -49,7 +49,7 @@ const archwright = {
     },
     {
       id: "additional-virtue-3",
-      name: "exalted",
+      name: "Exalted",
       type: "virtue",
       description: "While on a battlement, you may Cleanse to remove skulls from all adjacent buildings.",
       active: false,
@@ -71,7 +71,7 @@ const brutal_warlord = {
   virtues: [
     {
       id: "base-virtue-1",
-      name: "baleful",
+      name: "Baleful",
       type: "virtue",
       description: "+1 MELEE Advantage",
       permanent: true,
@@ -82,7 +82,7 @@ const brutal_warlord = {
     },
     {
       id: "base-virtue-2",
-      name: "veteran",
+      name: "Veteran",
       type: "virtue",
       description: "+1 Wild Advantage when you Battle",
       permanent: true,
@@ -92,7 +92,7 @@ const brutal_warlord = {
     },
     {
       id: "additional-virtue-1",
-      name: "inspiring",
+      name: "Inspiring",
       type: "virtue",
       description:
         'After you Reinforce, also gain 6 <img src="/icons/warrior.png" title="warrior" alt="warrior" width="22" height="22" />.',
@@ -101,7 +101,7 @@ const brutal_warlord = {
     },
     {
       id: "additional-virtue-2",
-      name: "callous",
+      name: "Callous",
       type: "virtue",
       description:
         'After you Battle, if you lost at least 10 <img src="/icons/warrior.png" title="warrior" alt="warrior" width="22" height="22" />, gain a treasure from the market.',
@@ -110,7 +110,7 @@ const brutal_warlord = {
     },
     {
       id: "additional-virtue-3",
-      name: "relentless",
+      name: "Relentless",
       type: "virtue",
       description: "If you double your move, gain +1 Wild Advantage",
       active: false,
@@ -134,7 +134,7 @@ const clever_tinkerer = {
   virtues: [
     {
       id: "base-virtue-1",
-      name: "astute",
+      name: "Astute",
       type: "virtue",
       description: "After you reinforce, spend a gear to upgrade another gear.",
       permanent: true,
@@ -142,7 +142,7 @@ const clever_tinkerer = {
     },
     {
       id: "base-virtue-2",
-      name: "ingenious",
+      name: "Ingenious",
       type: "virtue",
       description: "You can have a duplicate gear if one of them is upgraded",
       permanent: true,
@@ -152,7 +152,7 @@ const clever_tinkerer = {
     },
     {
       id: "additional-virtue-1",
-      name: "sprocket's condenser",
+      name: "Sprocket's Condenser",
       type: "virtue",
       description:
         'When you spend a gear gain 1 <img src="/icons/spirit.png" title="spirit" alt="spirit" width="20" height="22" /> or 1 potion.',
@@ -161,7 +161,7 @@ const clever_tinkerer = {
     },
     {
       id: "additional-virtue-2",
-      name: "sprocket's manifold",
+      name: "Sprocket's Manifold",
       type: "virtue",
       description: "After you Battle or Quest, gain a gear and upgrade it for free.",
       active: false,
@@ -169,7 +169,7 @@ const clever_tinkerer = {
     },
     {
       id: "additional-virtue-3",
-      name: "sprocket's resonator",
+      name: "Sprocket's Resonator",
       type: "virtue",
       description:
         'At the start of your turn, gain 2 <img src=" / icons / warrior.png" title="warrior" alt="warrior" width="22" height="22" /> for each upgraded gear you have.',
@@ -192,7 +192,7 @@ const devious_swindler = {
   virtues: [
     {
       id: "base-virtue-1",
-      name: "inventive",
+      name: "Inventive",
       type: "virtue",
       description: "When you Battle, gain all advantages in the treasure market.",
       permanent: true,
@@ -200,7 +200,7 @@ const devious_swindler = {
     },
     {
       id: "base-virtue-2",
-      name: "joyful",
+      name: "Joyful",
       type: "virtue",
       description: "When you roll the haggle die, ignore Bazaar Closed.",
       permanent: true,
@@ -208,7 +208,7 @@ const devious_swindler = {
     },
     {
       id: "additional-virtue-1",
-      name: "calculating",
+      name: "Calculating",
       type: "virtue",
       description:
         'You may ignore <img src="/icons/warrior.png" title="warrior" alt="warrior" width="22" height="22" /> and <img src="/icons/spirit.png" title="spirit" alt="spirit" width="20" height="22" /> losses on <b>critical hit</b> battle cards.',
@@ -217,7 +217,7 @@ const devious_swindler = {
     },
     {
       id: "additional-virtue-2",
-      name: "fortuitous",
+      name: "Fortuitous",
       type: "virtue",
       description: "After you roll the haggle die, you may reroll once and take either result.",
       active: false,
@@ -225,7 +225,7 @@ const devious_swindler = {
     },
     {
       id: "additional-virtue-3",
-      name: "opportunistic",
+      name: "Opportunistic",
       type: "virtue",
       description: "When any player gains a treasure from the treasure market, you gain a blessing.",
       active: false,
@@ -247,7 +247,7 @@ const enlightened_ascetic = {
   virtues: [
     {
       id: "base-virtue-1",
-      name: "centered",
+      name: "Centered",
       type: "virtue",
       description:
         'Your virtues cost only 4 <img src="/icons/spirit.png" title="spirit" alt="spirit" width="20" height="22" />.',
@@ -256,7 +256,7 @@ const enlightened_ascetic = {
     },
     {
       id: "base-virtue-2",
-      name: "studied",
+      name: "Studied",
       type: "virtue",
       description: "+1 HUMANOID Advantage",
       permanent: true,
@@ -267,7 +267,7 @@ const enlightened_ascetic = {
     },
     {
       id: "additional-virtue-1",
-      name: "illuminated",
+      name: "Illuminated",
       type: "virtue",
       description: "You make lock this virtue to gain +1 Wild Advantage for each virtue you have (including this one).",
       permanent: false,
@@ -277,7 +277,7 @@ const enlightened_ascetic = {
     },
     {
       id: "additional-virtue-2",
-      name: "long-strider",
+      name: "Long-strider",
       type: "virtue",
       description: "After you Reinforce, move up to 1 space for each virtue you have.",
       permanent: false,
@@ -285,7 +285,7 @@ const enlightened_ascetic = {
     },
     {
       id: "additional-virtue-3",
-      name: "temperate",
+      name: "Temperate",
       type: "virtue",
       description:
         'Prevent up to 1 <img src="/icons/warrior.png" title="warrior" alt="warrior" width="22" height="22" /> loss per battle card for each virtue you have.',
@@ -308,7 +308,7 @@ const grizzled_mariner = {
   virtues: [
     {
       id: "base-virtue-1",
-      name: "commanding",
+      name: "Commanding",
       type: "virtue",
       description: "You can take your heroic action as if you were in the Brinewraith's space.",
       permanent: true,
@@ -316,7 +316,7 @@ const grizzled_mariner = {
     },
     {
       id: "base-virtue-2",
-      name: "seasoned",
+      name: "Seasoned",
       type: "virtue",
       description: "+1 Wild Advantage when you Battle on or adjacent to a river or lake space",
       permanent: true,
@@ -326,7 +326,7 @@ const grizzled_mariner = {
     },
     {
       id: "additional-virtue-1",
-      name: "accursed",
+      name: "Accursed",
       type: "virtue",
       description: "Once per turn, remove all skulls from a space the Brinewraith enters.",
       permanent: false,
@@ -334,7 +334,7 @@ const grizzled_mariner = {
     },
     {
       id: "additional-virtue-2",
-      name: "marauding",
+      name: "Marauding",
       type: "virtue",
       description:
         'After you take your Banner action, gain 6 <img src="/icons/warrior.png" title="warrior" alt="warrior" width="22" height="22" />, 1 <img src="/icons/spirit.png" title="spirit" alt="spirit" width="20" height="22" />, 1 gear, or 1 potion.',
@@ -343,7 +343,7 @@ const grizzled_mariner = {
     },
     {
       id: "additional-virtue-3",
-      name: "ruthless",
+      name: "Ruthless",
       type: "virtue",
       description: "+1 Wild Advantage and +1 UNDEAD Advantage when you use your Commanding virtue",
       permanent: false,
@@ -367,7 +367,7 @@ const haunted_recluse = {
   virtues: [
     {
       id: "base-virtue-1",
-      name: "spiritreaver",
+      name: "Spiritreaver",
       type: "virtue",
       description: "+1 UNDEAD Advantage",
       permanent: true,
@@ -378,7 +378,7 @@ const haunted_recluse = {
     },
     {
       id: "base-virtue-2",
-      name: "skullweaver",
+      name: "Skullweaver",
       type: "virtue",
       description:
         "When a skull emerges in your home kingdom, you can place it on any building with 2 or fewer skulls in any kingdom.",
@@ -387,7 +387,7 @@ const haunted_recluse = {
     },
     {
       id: "additional-virtue-1",
-      name: "sinbearer",
+      name: "Sinbearer",
       type: "virtue",
       description:
         'At the end of the month, you can spend 12 <img src="/icons/warrior.png" title="warrior" alt="warrior" width="22" height="22" /> to remove all skulls from your current kingdom.',
@@ -398,7 +398,7 @@ const haunted_recluse = {
     },
     {
       id: "additional-virtue-2",
-      name: "shadowspinner",
+      name: "Shadowspinner",
       type: "virtue",
       description: "+1 Wild Advantage for each building with skulls on or adjacent to your space.",
       active: false,
@@ -408,7 +408,7 @@ const haunted_recluse = {
     },
     {
       id: "additional-virtue-3",
-      name: "soulreaper",
+      name: "Soulreaper",
       type: "virtue",
       description:
         'Prevent up to 2 <img src="/icons/warrior.png" title="warrior" alt="warrior" width="22" height="22" /> losses per battle card for each skull on or adjacent to your space.',
@@ -431,7 +431,7 @@ const jocular_druid = {
   vitures: [
     {
       id: "base-virtue-1",
-      name: "mesmerizing",
+      name: "Mesmerizing",
       type: "virtue",
       description: "You may spend your moves to move foes in your current kingdom.",
       permanent: true,
@@ -439,7 +439,7 @@ const jocular_druid = {
     },
     {
       id: "base-virtue-2",
-      name: "empowered",
+      name: "Empowered",
       type: "virtue",
       description: "+1 Wild Advantage to your champion terrain",
       permanent: true,
@@ -449,7 +449,7 @@ const jocular_druid = {
     },
     {
       id: "additional-virtue-1",
-      name: "attuned",
+      name: "Attuned",
       type: "virtue",
       description:
         'When you Reinforce in your champion terrain, spend 2 less <img src="/icons/spirit.png" title="spirit" alt="spirit" width="20" height="22" />.',
@@ -458,7 +458,7 @@ const jocular_druid = {
     },
     {
       id: "additional-virtue-2",
-      name: "gregarious",
+      name: "Gregarious",
       type: "virtue",
       description:
         'If you end your turn in your champion terrain, gain 6 <img src="/icons/warrior.png" title="warrior" alt="warrior" width="22" height="22" /> and 1 potion.',
@@ -467,7 +467,7 @@ const jocular_druid = {
     },
     {
       id: "additional-virtue-3",
-      name: "mystical",
+      name: "Mystical",
       type: "virtue",
       description:
         "After you take a heroic action in your champion terrain, place yourself in any space with your champion terrain.",
@@ -490,7 +490,7 @@ const orphaned_scion = {
   virtues: [
     {
       id: "base-virtue-1",
-      name: "arcane",
+      name: "Arcane",
       type: "virtue",
       description: "+1 MAGIC Advantage",
       permanent: true,
@@ -501,7 +501,7 @@ const orphaned_scion = {
     },
     {
       id: "base-virtue-2",
-      name: "generous",
+      name: "Generous",
       type: "virtue",
       description: "After you Cleanse, remove 1 skull from any building.",
       permanent: true,
@@ -509,7 +509,7 @@ const orphaned_scion = {
     },
     {
       id: "additional-virtue-1",
-      name: "infused",
+      name: "Infused",
       type: "virtue",
       description: "At the start of your turn, remove 1 skull from a building in your home kingdom.",
       active: false,
@@ -519,7 +519,7 @@ const orphaned_scion = {
     },
     {
       id: "additional-virtue-2",
-      name: "blessed",
+      name: "Blessed",
       type: "virtue",
       description:
         'Spend 1 spirit to prevent up to 6 <img src="/icons/warrior.png" title="warrior" alt="warrior" width="22" height="22" /> losses from a battle card or dungeon room.',
@@ -528,7 +528,7 @@ const orphaned_scion = {
     },
     {
       id: "additional-virtue-3",
-      name: "anointed",
+      name: "Anointed",
       type: "virtue",
       description: "+1 Wild Advantage for each building with no skulls on or adjacent to your space.",
       active: false,
@@ -552,7 +552,7 @@ const relentless_warden = {
   virtues: [
     {
       id: "base-virtue-1",
-      name: "perceptive",
+      name: "Perceptive",
       type: "virtue",
       description: "+1 Wild Advantage vs. your quarry",
       permanent: true,
@@ -562,7 +562,7 @@ const relentless_warden = {
     },
     {
       id: "base-virtue-2",
-      name: "guarded",
+      name: "Guarded",
       type: "virtue",
       description:
         'Prevent up to 3 <img src="/icons/warrior.png" title="warrior" alt="warrior" width="22" height="22" /> losses per battle card when you Battle your quarry.',
@@ -571,7 +571,7 @@ const relentless_warden = {
     },
     {
       id: "additional-virtue-1",
-      name: "inspiring",
+      name: "Inspiring",
       type: "virtue",
       description: "When you defeat your quarry, remove all skulls on or adjacent to your space.",
       active: false,
@@ -579,7 +579,7 @@ const relentless_warden = {
     },
     {
       id: "additional-virtue-2",
-      name: "instinctive",
+      name: "Instinctive",
       type: "virtue",
       description: "You may remove your quarry token to ignore your quarry during its strike event.",
       active: false,
@@ -587,7 +587,7 @@ const relentless_warden = {
     },
     {
       id: "additional-virtue-3",
-      name: "keen-eyed",
+      name: "Keen-eyed",
       type: "virtue",
       description: "+2 Wild Advantages vs. your quarry",
       active: false,
@@ -611,7 +611,7 @@ const reverent_astromancer = {
   virtues: [
     {
       id: "base-virtue-1",
-      name: "well versed",
+      name: "Well Versed",
       type: "virtue",
       description: "If you remove a skull with your Banner action, gain a blessing.",
       permanent: true,
@@ -619,7 +619,7 @@ const reverent_astromancer = {
     },
     {
       id: "base-virtue-2",
-      name: "pious",
+      name: "Pious",
       type: "virtue",
       description: "At the start of each month, prepare spells equal to the month number.",
       permanent: true,
@@ -630,7 +630,7 @@ const reverent_astromancer = {
     },
     {
       id: "additional-virtue-1",
-      name: "bounteous",
+      name: "Bounteous",
       type: "virtue",
       description: "Once per turn, when you cast a spell, gain the top card of the treasure deck.",
       active: false,
@@ -638,7 +638,7 @@ const reverent_astromancer = {
     },
     {
       id: "additional-virtue-2",
-      name: "exalted",
+      name: "Exalted",
       type: "virtue",
       description: "You can prepare invocations.",
       active: false,
@@ -648,7 +648,7 @@ const reverent_astromancer = {
     },
     {
       id: "additional-virtue-3",
-      name: "zealous",
+      name: "Zealous",
       type: "virtue",
       description: "Whenever you cast a spell gain a blessing.",
       active: false,
@@ -670,7 +670,7 @@ const relic_hunter = {
   virtues: [
     {
       id: "base-virtue-1",
-      name: "precise",
+      name: "Precise",
       type: "virtue",
       description: "+1 HUMANOID Advantage",
       permanent: true,
@@ -681,7 +681,7 @@ const relic_hunter = {
     },
     {
       id: "base-virtue-2",
-      name: "prepared",
+      name: "Prepared",
       type: "virtue",
       description:
         'When you reinforce at a bazaar, spend 1 less <img src="/icons/spirit.png" title="spirit" alt="spirit" width="20" height="22" /> to gain a treasure.',
@@ -690,7 +690,7 @@ const relic_hunter = {
     },
     {
       id: "additional-virtue-1",
-      name: "crafty",
+      name: "Crafty",
       type: "virtue",
       description: "When you spend a potion, double the number on it.",
       active: false,
@@ -698,7 +698,7 @@ const relic_hunter = {
     },
     {
       id: "additional-virtue-2",
-      name: "lucky",
+      name: "Lucky",
       type: "virtue",
       description: "When you spend (not lose) a treasure, gain the top card of the treasure deck.",
       active: false,
@@ -706,7 +706,7 @@ const relic_hunter = {
     },
     {
       id: "additional-virtue-3",
-      name: "inventive",
+      name: "Inventive",
       type: "virtue",
       description: "Spend 4 potions to remove a foe from your space.",
       active: false,
@@ -728,7 +728,7 @@ const spymaster = {
   virtues: [
     {
       id: "base-virtue-1",
-      name: "alert",
+      name: "Alert",
       type: "virtue",
       description: "+1 STEALTH Advantage",
       permanent: true,
@@ -739,7 +739,7 @@ const spymaster = {
     },
     {
       id: "base-virtue-2",
-      name: "swift",
+      name: "Swift",
       type: "virtue",
       description: "Your base move is 4.",
       permanent: true,
@@ -747,7 +747,7 @@ const spymaster = {
     },
     {
       id: "additional-virtue-1",
-      name: "fortunate",
+      name: "Fortunate",
       type: "virtue",
       description: "You may Reinforce twice per turn at the same building.",
       active: false,
@@ -755,7 +755,7 @@ const spymaster = {
     },
     {
       id: "additional-virtue-2",
-      name: "resourceful",
+      name: "Resourceful",
       type: "virtue",
       description:
         'At the end of each month, gain 15 <img src="/icons/warrior.png" title="warrior" alt="warrior" width="22" height="22" />.',
@@ -766,7 +766,7 @@ const spymaster = {
     },
     {
       id: "additional-virtue-3",
-      name: "unseen",
+      name: "Unseen",
       type: "virtue",
       description:
         'When you complete a monthly quest, you may remove a foe instead of gaining <img src="/icons/spirit.png" title="spirit" alt="spirit" width="20" height="22" />.',
@@ -790,7 +790,7 @@ const undaunted_ageis = {
   virtues: [
     {
       id: "base-virtue-1",
-      name: "ascetic",
+      name: "Ascetic",
       type: "virtue",
       description:
         'Gain 1 <img src="/icons/spirit.png" title="spirit" alt="spirit" width="20" height="22" /> for each battle card you spend no Advantages on.',
@@ -799,7 +799,7 @@ const undaunted_ageis = {
     },
     {
       id: "base-virtue-2",
-      name: "iron-willed",
+      name: "Iron-willed",
       type: "virtue",
       description: "You can have an additional corruption. Start the game with 1 random corruption.",
       permanent: true,
@@ -807,7 +807,7 @@ const undaunted_ageis = {
     },
     {
       id: "additional-virtue-1",
-      name: "emboldened",
+      name: "Emboldened",
       type: "virtue",
       description: "+1 Wild Advantage for each corruption you have",
       active: false,
@@ -817,7 +817,7 @@ const undaunted_ageis = {
     },
     {
       id: "additional-virtue-2",
-      name: "resolute",
+      name: "Resolute",
       type: "virtue",
       description:
         'When you Reinforce, spend 1 less <img src="/icons/spirit.png" title="spirit" alt="spirit" width="20" height="22" /> for each corruption you have.',
@@ -826,7 +826,7 @@ const undaunted_ageis = {
     },
     {
       id: "additional-virtue-3",
-      name: "steeled",
+      name: "Steeled",
       type: "virtue",
       description:
         'Once per turn, if another hero would gain a corruption, you may gain it instead and gain 2 <img src="/icons/spirit.png" title="spirit" alt="spirit" width="20" height="22" />.',

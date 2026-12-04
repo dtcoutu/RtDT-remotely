@@ -3,17 +3,14 @@ import { CovenantExpansion } from "./expansions/CovenantExpansion.js";
 import { Storable } from "./Storable.js";
 
 export class Expansion extends Storable {
-  static NO_EXPANSION = 'none';
-  static ALLIANCES_EXPANSION = 'alliances';
-  static COVENANT_EXPANSION = 'covenant';
+  static NO_EXPANSION = "none";
+  static ALLIANCES_EXPANSION = "alliances";
+  static COVENANT_EXPANSION = "covenant";
 
-  static EXPANSIONS = [
-    this.NO_EXPANSION,
-    this.ALLIANCES_EXPANSION,
-    this.COVENANT_EXPANSION
-  ];
+  static EXPANSIONS = [this.NO_EXPANSION, this.ALLIANCES_EXPANSION, this.COVENANT_EXPANSION];
 
-  _expansion = '';
+  _alternateVirtues = false;
+  _expansion = "";
   _details;
 
   constructor() {
@@ -21,16 +18,26 @@ export class Expansion extends Storable {
 
     const data = this.loadStorage();
 
+    // Must be set before setExpansion, which writes storage.
+    this._alternateVirtues = data._alternateVirtues ?? false;
     this.setExpansion(data._expansion, data._details);
 
     this.addListener();
   }
 
+  get alternateVirtues() {
+    return this._alternateVirtues;
+  }
   get details() {
     return this._details;
   }
   get expansion() {
     return this._expansion;
+  }
+
+  set alternateVirtues(value) {
+    this._alternateVirtues = value;
+    this.updateStorage();
   }
 
   set expansion(value) {
@@ -39,7 +46,7 @@ export class Expansion extends Storable {
   }
 
   addListener() {
-    this.#getExpansionDetailsElement().addEventListener('click', (e) => {
+    this.#getExpansionDetailsElement().addEventListener("click", (e) => {
       this.details.handleEvent(e);
       this.updateStorage();
     });
@@ -72,7 +79,7 @@ export class Expansion extends Storable {
   }
 
   start() {
-    this.#getExpansionDetailsElement().classList.remove('hidden');
+    this.#getExpansionDetailsElement().classList.remove("hidden");
 
     if (this.details) {
       this.details.start();
@@ -84,12 +91,13 @@ export class Expansion extends Storable {
       this.details.reset();
     }
 
-    this._expansion = '';
+    this._alternateVirtues = false;
+    this._expansion = "";
     this._details = null;
 
     const containerElement = this.#getExpansionDetailsElement();
     containerElement.replaceChildren();
-    containerElement.classList.add('hidden');
+    containerElement.classList.add("hidden");
   }
 
   render(regionOrder) {
@@ -115,14 +123,14 @@ export class Expansion extends Storable {
   }
 
   get storageKey() {
-    return 'expansion';
+    return "expansion";
   }
 
   #getExpansionDetailsElement() {
-    return document.getElementById('expansion-details');
+    return document.getElementById("expansion-details");
   }
 
   #getSelectorElement() {
-    return document.getElementById('expansion-selector');
+    return document.getElementById("expansion-selector");
   }
 }

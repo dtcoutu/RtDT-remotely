@@ -1,5 +1,6 @@
 import { REGIONS } from "../data/regions.js";
 import { HEROES } from "../data/heroes.js";
+import { ALTERNATE_LOCKED_VIRTUES } from "../data/alternate_virtues.js";
 import { Kingdom } from "./Kingdom.js";
 import { Storable } from "./Storable.js";
 import { Virtue } from "./Virtue.js";
@@ -66,6 +67,38 @@ export class Hero extends Storable {
     });
 
     this.updateStorage();
+  }
+
+  // Swap a virtue slot for an alternate virtue, or restore the hero's default
+  // when alternateId is empty. The slot id is kept so the existing page
+  // elements and highlights keep working.
+  replaceVirtue(slotId, alternateId) {
+    const index = this.virtues.findIndex((virtue) => virtue.id === slotId);
+
+    if (index === -1) {
+      return;
+    }
+
+    if (!alternateId) {
+      this.virtues[index] = new Virtue(this.defaultVirtue(slotId));
+    } else {
+      const alternate = ALTERNATE_LOCKED_VIRTUES.find((virtue) => virtue.id === alternateId);
+
+      this.virtues[index] = new Virtue({
+        ...alternate,
+        id: slotId,
+        alternateId: alternate.id,
+        active: false,
+      });
+    }
+
+    this.updateStorage();
+  }
+
+  defaultVirtue(slotId) {
+    const hero = HEROES.find((hero) => hero.id === this.id);
+
+    return hero?.virtues.find((virtue) => virtue.id === slotId);
   }
 
   setKingdom(regionId) {

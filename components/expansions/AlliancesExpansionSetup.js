@@ -9,12 +9,12 @@ export class AlliancesExpansionSetup {
   }
 
   handleEvent(e) {
-    if (e.target.dataset.action === 'select') {
-      const guildId = e.target.closest('div').dataset.id;
+    if (e.target.dataset.action === "select") {
+      const guildId = e.target.closest("div").dataset.id;
 
-      if (e.target.dataset.type === 'region') {
+      if (e.target.dataset.type === "region") {
         this.expansionModel.details.setGuildRegion(guildId, e.target.value);
-      } else if (e.target.dataset.type === 'side') {
+      } else if (e.target.dataset.type === "side") {
         this.expansionModel.details.setGuildSide(guildId, e.target.value);
       }
 
@@ -23,8 +23,9 @@ export class AlliancesExpansionSetup {
   }
 
   populateExpansionDetails() {
-    const guildsHTML = GUILDS.map(guild =>
-      `
+    const guildsHTML = GUILDS.map(
+      (guild) =>
+        `
       <div id="${guild.id}-setup" data-id="${guild.id}">
         <label>
           ${guild.name}:
@@ -41,8 +42,8 @@ export class AlliancesExpansionSetup {
           </select>
         </label>
       </div>
-      `
-    ).join('');
+      `,
+    ).join("");
 
     this.#expansionSetupElement().innerHTML = `
       <div id="alliances-guild-setup">
@@ -57,16 +58,16 @@ export class AlliancesExpansionSetup {
       return;
     }
 
-    this.expansionModel.details.guilds.forEach(guild => {
+    this.expansionModel.details.guilds.forEach((guild) => {
       // update region
-      document.getElementById(guild.id + '-region').value = guild.region;
+      document.getElementById(guild.id + "-region").value = guild.region;
 
       // update side
-      document.getElementById(guild.id + '-side').valud = guild.side;
+      document.getElementById(guild.id + "-side").value = guild.side;
     });
   }
 
   #expansionSetupElement() {
-    return document.getElementById('expansion-setup');
+    return document.getElementById("expansion-setup");
   }
 }

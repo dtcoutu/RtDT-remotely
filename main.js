@@ -60,6 +60,12 @@ function startGame() {
     }
   }
 
+  const addOnsInvalidMessage = expansionSetup.addOnsInvalidMessage();
+  if (addOnsInvalidMessage) {
+    alert(addOnsInvalidMessage);
+    return;
+  }
+
   countersModel.begin(heroModel);
 
   gameStateModel.started = "true";
@@ -77,7 +83,7 @@ function initializeComponents() {
   cardsModel = new Cards();
 
   heroSetup = new HeroSetup(heroModel);
-  expansionSetup = new ExpansionSetup(expansionModel);
+  expansionSetup = new ExpansionSetup(expansionModel, heroModel);
   enemySetup = new EnemySetup(enemiesModel);
   helperDialogs = new HelperDialogs();
 }
