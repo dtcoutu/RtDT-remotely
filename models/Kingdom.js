@@ -1,3 +1,5 @@
+import { ALTERNATE_CHAMPION_VIRTUES } from "../data/alternate_virtues.js";
+import { REGIONS } from "../data/regions.js";
 import { Metadata } from "./Metadata.js";
 
 export class Kingdom {
@@ -6,13 +8,14 @@ export class Kingdom {
   type;
   description;
   system;
+  alternateId;
 
   constructor(kingdom) {
     if (kingdom === null) {
       return;
     }
 
-    Object.keys(kingdom).forEach(key => {
+    Object.keys(kingdom).forEach((key) => {
       this[key] = kingdom[key];
     });
   }
@@ -22,7 +25,7 @@ export class Kingdom {
   }
 
   render() {
-    const regionVirtueElement = document.getElementById('virtue-champion-virtue');
+    const regionVirtueElement = document.getElementById("virtue-champion-virtue");
 
     const regionVirtueHTML = `
     <div id="${this.type}-${this.id}" style="height: 100%">
@@ -36,5 +39,17 @@ export class Kingdom {
     `;
 
     regionVirtueElement.innerHTML = regionVirtueHTML.trim();
+  }
+
+  replaceVirtue(alternateId) {
+    const source = alternateId
+      ? ALTERNATE_CHAMPION_VIRTUES.find((virtue) => virtue.id === alternateId)
+      : REGIONS.find((region) => region.id === this.id);
+
+    this.name = source.name;
+    this.type = source.type;
+    this.description = source.description;
+    this.system = source.system;
+    this.alternateId = alternateId || undefined;
   }
 }

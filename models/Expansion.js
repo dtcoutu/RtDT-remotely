@@ -10,6 +10,7 @@ export class Expansion extends Storable {
   static EXPANSIONS = [this.NO_EXPANSION, this.ALLIANCES_EXPANSION, this.COVENANT_EXPANSION];
 
   _alternateVirtues = false;
+  _alternateChampionVirtues = false;
   _expansion = "";
   _details;
 
@@ -20,6 +21,7 @@ export class Expansion extends Storable {
 
     // Must be set before setExpansion, which writes storage.
     this._alternateVirtues = data._alternateVirtues ?? false;
+    this._alternateChampionVirtues = data._alternateChampionVirtues ?? false;
     this.setExpansion(data._expansion, data._details);
 
     this.addListener();
@@ -27,6 +29,9 @@ export class Expansion extends Storable {
 
   get alternateVirtues() {
     return this._alternateVirtues;
+  }
+  get alternateChampionVirtues() {
+    return this._alternateChampionVirtues;
   }
   get details() {
     return this._details;
@@ -37,6 +42,10 @@ export class Expansion extends Storable {
 
   set alternateVirtues(value) {
     this._alternateVirtues = value;
+    this.updateStorage();
+  }
+  set alternateChampionVirtues(value) {
+    this._alternateChampionVirtues = value;
     this.updateStorage();
   }
 

@@ -54,6 +54,13 @@ export class Hero extends Storable {
   setHero(heroId) {
     const hero = HEROES.find((hero) => hero.id === heroId);
 
+    if (!hero) {
+      this.id = "";
+      this.virtues = [];
+      this.updateStorage();
+      return;
+    }
+
     Object.keys(hero).forEach((key) => {
       if (key === "virtues") {
         this.virtues = [];
@@ -104,8 +111,14 @@ export class Hero extends Storable {
   setKingdom(regionId) {
     const region = REGIONS.find((region) => region.id === regionId);
 
-    this.kingdom = new Kingdom(region);
+    // No region means the selector was set back to "---".
+    this.kingdom = region ? new Kingdom(region) : null;
 
+    this.updateStorage();
+  }
+
+  replaceChampionVirtue(alternateId) {
+    this.kingdom?.replaceVirtue(alternateId);
     this.updateStorage();
   }
 
