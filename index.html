@@ -45,8 +45,8 @@
               </label>
             </section>
 
-            <section id="expansion-options">
-              <h3>Expansions to use</h3>
+            <fieldset id="expansion-options">
+              <legend><strong>Expansions to use</strong></legend>
               <label>
                 Alliances or Covenant:
                 <select id="expansion-selector" data-action="select">
@@ -56,19 +56,25 @@
                   <option value="covenant">Covenant</option>
                 </select>
               </label>
-              <label>
-                <input type="checkbox" id="alternate-virtues-checkbox" data-action="toggle" />
-                Alternate Virtues
-              </label>
-              <label>
-                <input type="checkbox" id="alternate-champion-checkbox" data-action="toggle" />
-                Alternate Champion Vitures
-              </label>
-              <label>
-                <input type="checkbox" id="new-gear-checkbox" data-action="toggle">
-                Include New Gear
-              </label>
-            </section>
+              <div>
+                <label>
+                  <input type="checkbox" id="alternate-virtues-checkbox" data-action="toggle" />
+                  Alternate Virtues
+                </label>
+              </div>
+              <div>
+                <label>
+                  <input type="checkbox" id="alternate-champion-checkbox" data-action="toggle" />
+                  Alternate Champion Vitures
+                </label>
+              </div>
+              <div>
+                <label>
+                  <input type="checkbox" id="new-gear-checkbox" data-action="toggle" />
+                  Include New Gear
+                </label>
+              </div>
+            </fieldset>
           </section>
 
           <section id="enemy-selectors">
@@ -199,10 +205,10 @@
                     <div>Influence</div>
                   </div>
                   <div>
-                    <span
-                      >When at a Guild Hall gain 2
-                      <img src="/icons/influence.png" title="influence" alt="influence" width="24" height="24"
-                    /></span>
+                    <span>
+                      When at a Guild Hall gain 2
+                      <img src="/icons/influence.png" title="influence" alt="influence" width="24" height="24" />
+                    </span>
                   </div>
                 </li>
                 <li id="covenant-heroic-action" class="action hidden">
@@ -210,10 +216,10 @@
                     <div>Build</div>
                   </div>
                   <div>
-                    <span
-                      >Spend 3 offering tokens from the foundation to complete the monument. (Be sure to indicate this
-                      in the app.)</span
-                    >
+                    <span>
+                      Spend 3 offering tokens from the foundation to complete the monument. (Be sure to indicate this in
+                      the app.)
+                    </span>
                   </div>
                 </li>
               </ul>
@@ -246,8 +252,8 @@
                       </li>
                       <li class="sub-action">
                         <div>
-                          <strong
-                            >5 <img src="/icons/spirit.png" title="spirit" alt="spirit" width="20" height="22" />:
+                          <strong>
+                            5 <img src="/icons/spirit.png" title="spirit" alt="spirit" width="20" height="22" />:
                           </strong>
                         </div>
                         <div>Gain 1 virtue</div>
@@ -268,10 +274,10 @@
                       </li>
                       <li class="sub-action">
                         <div>
-                          <strong
-                            >5
-                            <img src="/icons/spirit.png" title="spirit" alt="spirit" width="20" height="22" />:</strong
-                          >
+                          <strong>
+                            5
+                            <img src="/icons/spirit.png" title="spirit" alt="spirit" width="20" height="22" />:
+                          </strong>
                         </div>
                         <div>Remove all your corruptions</div>
                       </li>
@@ -293,10 +299,10 @@
                       </li>
                       <li class="sub-action">
                         <div>
-                          <strong
-                            >1
-                            <img src="/icons/spirit.png" title="spirit" alt="spirit" width="20" height="22" />:</strong
-                          >
+                          <strong>
+                            1
+                            <img src="/icons/spirit.png" title="spirit" alt="spirit" width="20" height="22" />:
+                          </strong>
                         </div>
                         <div>
                           Gain 12 <img src="/icons/warrior.png" title="warrior" alt="warrior" width="22" height="22" />
@@ -318,10 +324,10 @@
                       </li>
                       <li class="sub-action">
                         <div>
-                          <strong
-                            >2
-                            <img src="/icons/spirit.png" title="spirit" alt="spirit" width="20" height="22" />:</strong
-                          >
+                          <strong>
+                            2
+                            <img src="/icons/spirit.png" title="spirit" alt="spirit" width="20" height="22" />:
+                          </strong>
                         </div>
                         <div>Gain 1 treasure</div>
                       </li>
@@ -336,16 +342,10 @@
                     <ul>
                       <li class="sub-action">
                         <div>
-                          <strong
-                            >5
-                            <img
-                              src="/icons/influence.png"
-                              title="influence"
-                              alt="influence"
-                              width="24"
-                              height="24"
-                            />:</strong
-                          >
+                          <strong>
+                            5
+                            <img src="/icons/influence.png" title="influence" alt="influence" width="24" height="24" />:
+                          </strong>
                         </div>
                         <div>Gain 1 level in corresponding Guild</div>
                       </li>
@@ -414,9 +414,9 @@
             <div>Spend during a Heroic action for +1 Wild. Lose at the end of your turn.</div>
           </div>
           <div id="availableAdvantages" class="counter" data-counter="availableAdvantages">
-            <strong title="Help keep track of advantages available for current battle/quest/etc."
-              >Avail. Advantages:</strong
-            >
+            <strong title="Help keep track of advantages available for current battle/quest/etc.">
+              Avail. Advantages:
+            </strong>
             <span id="availableAdvantages-counter" class="counter"></span>
             <button data-action="update-counter" data-amount="-1">-1</button>
             <button data-action="update-counter" data-amount="1">+1</button>
@@ -520,8 +520,8 @@
           </div>
           <div>
             <span data-action="highlight" data-type="endOfTurn" title="Click to highlight end/beginning of turn things">
-              End of Turn Reminders</span
-            >
+              End of Turn Reminders
+            </span>
           </div>
           <div>
             <span
@@ -529,8 +529,8 @@
               data-type="endOfMonth"
               title="Click to highlight end/beginning of month things"
             >
-              End of Month Reminders</span
-            >
+              End of Month Reminders
+            </span>
           </div>
         </section>
 
