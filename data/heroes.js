@@ -292,6 +292,22 @@ const enlightened_ascetic = {
       permanent: false,
       system: {},
     },
+    {
+      id: "additional-virtue-4",
+      name: "Alternate Virtue",
+      type: "virtue",
+      description: "Choose an alternate virtue during setup.",
+      placeholder: true,
+      system: {},
+    },
+    {
+      id: "additional-virtue-5",
+      name: "Alternate Virtue",
+      type: "virtue",
+      description: "Choose an alternate virtue during setup.",
+      placeholder: true,
+      system: {},
+    },
   ],
 };
 
@@ -428,7 +444,7 @@ const jocular_druid = {
   move: 3,
   warrior: 7,
   spirit: 1,
-  vitures: [
+  virtues: [
     {
       id: "base-virtue-1",
       name: "Mesmerizing",
@@ -840,7 +856,10 @@ export const HEROES = [
   archwright,
   brutal_warlord,
   devious_swindler,
+  enlightened_ascetic,
+  grizzled_mariner,
   haunted_recluse,
+  jocular_druid,
   orphaned_scion,
   relic_hunter,
   relentless_warden,

@@ -42,8 +42,11 @@ export class AlternateVirtuesSetup {
     this.#checkboxElement().checked = this.enabled();
 
     const element = this.#setupElement();
+    const slots = this.#swappableSlots();
 
-    if (!this.enabled() || this.heroModel.id === "") {
+    // Shown when the expansion is on, or when the hero has placeholder slots
+    // that must be filled even without the expansion.
+    if (slots.length === 0) {
       element.replaceChildren();
       element.classList.add("hidden");
       return;
@@ -53,19 +56,23 @@ export class AlternateVirtuesSetup {
       (virtue) => `<option value="${virtue.id}">${virtue.name}</option>`,
     ).join("");
 
-    const slotsHTML = this.#swappableSlots()
-      .map(
-        (slot) => `
+    const slotsHTML = slots
+      .map((slot) => {
+        const firstOption = this.heroModel.isPlaceholderSlot(slot.id)
+          ? "Choose an alternate virtue"
+          : `${this.#defaultVirtueName(slot.id)} (default)`;
+
+        return `
         <div>
           <label>
             <select data-action="select" data-slot="${slot.id}">
-              <option value="">${this.#defaultVirtueName(slot.id)} (default)</option>
+              <option value="">${firstOption}</option>
               ${alternateOptionsHTML}
             </select>
           </label>
         </div>
-        `,
-      )
+        `;
+      })
       .join("");
 
     element.innerHTML = `
@@ -90,30 +97,43 @@ export class AlternateVirtuesSetup {
   }
 
   valid() {
-    if (!this.enabled()) {
-      return true;
-    }
-
-    const chosen = this.#swappableSlots()
-      .map((slot) => slot.alternateId)
-      .filter((id) => id);
-
-    return new Set(chosen).size === chosen.length;
+    return this.invalidMessage() === null;
   }
 
   invalidMessage() {
-    return "Each alternate virtue can only be chosen once.";
+    const slots = this.#swappableSlots();
+
+    const unfilled = slots.some((slot) => this.heroModel.isPlaceholderSlot(slot.id) && !slot.alternateId);
+    if (unfilled) {
+      return "Choose an alternate virtue for each of your hero's extra virtues.";
+    }
+
+    const chosen = slots.map((slot) => slot.alternateId).filter((id) => id);
+    if (new Set(chosen).size !== chosen.length) {
+      return "Each alternate virtue can only be chosen once.";
+    }
+
+    return null;
   }
 
-  // Locked virtues are the ones that are bought during the game.
+  // With the expansion on, every locked virtue (the ones bought during the
+  // game) can be swapped. Without it, only placeholder slots, which must be.
   #swappableSlots() {
-    return this.heroModel.virtues.filter((virtue) => !virtue.permanent);
+    if (this.heroModel.id === "") {
+      return [];
+    }
+
+    return this.heroModel.virtues.filter(
+      (virtue) => !virtue.permanent && (this.enabled() || this.heroModel.isPlaceholderSlot(virtue.id)),
+    );
   }
 
-  // Only touch swapped slots, so other virtues keep their bought state.
+  // Called when the expansion is turned off. Only touch swapped slots, so other
+  // virtues keep their bought state, and leave placeholder choices alone since
+  // those don't depend on the expansion.
   #restoreDefaults() {
-    this.#swappableSlots()
-      .filter((slot) => slot.alternateId)
+    this.heroModel.virtues
+      .filter((slot) => slot.alternateId && !this.heroModel.isPlaceholderSlot(slot.id))
       .forEach((slot) => this.heroModel.replaceVirtue(slot.id, ""));
   }
 

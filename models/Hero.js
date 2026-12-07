@@ -8,6 +8,9 @@ import { Virtue } from "./Virtue.js";
 export class Hero extends Storable {
   static MANAGED_ELEMENT_IDS = ["hero-name", "actions", "virtues"];
 
+  // Virtue slots only some heroes have; hidden unless the hero has a virtue for them.
+  static OPTIONAL_VIRTUE_SLOTS = ["additional-virtue-4", "additional-virtue-5"];
+
   id = "";
   name = "";
   color = "";
@@ -108,6 +111,13 @@ export class Hero extends Storable {
     return hero?.virtues.find((virtue) => virtue.id === slotId);
   }
 
+  // A placeholder slot has no virtue of its own: the player must choose an
+  // alternate virtue for it. Checked against the hero data, because a chosen
+  // alternate replaces the placeholder in this.virtues.
+  isPlaceholderSlot(slotId) {
+    return this.defaultVirtue(slotId)?.placeholder === true;
+  }
+
   setKingdom(regionId) {
     const region = REGIONS.find((region) => region.id === regionId);
 
@@ -148,6 +158,11 @@ export class Hero extends Storable {
     const movement = document.getElementById("movement");
     movement.innerHTML = this.move;
 
+    Hero.OPTIONAL_VIRTUE_SLOTS.forEach((slotId) => {
+      const hasSlot = this.virtues.some((virtue) => virtue.id === slotId);
+      this.#virtueSlotElement(slotId).classList.toggle("hidden", !hasSlot);
+    });
+
     this.virtues.forEach((virtue) => virtue.render());
     this.kingdom.render();
   }
@@ -164,6 +179,7 @@ export class Hero extends Storable {
     this.updateStorage();
 
     Hero.MANAGED_ELEMENT_IDS.forEach((elementId) => document.getElementById(elementId).classList.add("hidden"));
+    Hero.OPTIONAL_VIRTUE_SLOTS.forEach((slotId) => this.#virtueSlotElement(slotId).classList.add("hidden"));
   }
 
   regionsOrderedFromHeroesView() {
@@ -187,6 +203,10 @@ export class Hero extends Storable {
 
   get storageKey() {
     return "hero";
+  }
+
+  #virtueSlotElement(slotId) {
+    return document.getElementById("virtue-" + slotId);
   }
 
   #findVirtue(virtueId) {

@@ -10,8 +10,8 @@ export class HelperDialogs {
   }
 
   addListeners() {
-    document.querySelector('body').addEventListener('click', (e) => {
-      if (e.target.dataset.action === 'open-dialog') {
+    document.querySelector("body").addEventListener("click", (e) => {
+      if (e.target.dataset.action === "open-dialog") {
         const dialog = document.getElementById(e.target.dataset.id);
 
         this.populateModal(dialog, e.target.dataset.type);
@@ -20,9 +20,9 @@ export class HelperDialogs {
       }
     });
 
-    document.getElementById('helper-dialogs').addEventListener('click', (e) => {
-      if (e.target.dataset.action === 'close-dialog') {
-        const dialog = e.target.closest('dialog');
+    document.getElementById("helper-dialogs").addEventListener("click", (e) => {
+      if (e.target.dataset.action === "close-dialog") {
+        const dialog = e.target.closest("dialog");
         dialog.close();
 
         this.clearModal(dialog);
@@ -31,43 +31,51 @@ export class HelperDialogs {
   }
 
   clearModal(dialogElement) {
-    const contentElement = dialogElement.querySelector('div');
+    const contentElement = dialogElement.querySelector("div");
 
     contentElement.replaceChildren();
   }
 
   populateModal(dialogElement, type) {
-    const contentElement = dialogElement.querySelector('div');
+    const contentElement = dialogElement.querySelector("div");
 
-    if (type === 'enemy') {
+    if (type === "enemy") {
       this.populateModelForEnemy(contentElement);
-    } else if (type === 'gear') {
+    } else if (type === "gear") {
       this.populateModelForGear(contentElement);
-    } else if (type === 'hero') {
+    } else if (type === "hero") {
       this.populateModelForHero(contentElement);
-    } else if (type === 'potion') {
+    } else if (type === "potion") {
       this.populateModelForPotion(contentElement);
-    } else if (type === 'spell') {
+    } else if (type === "spell") {
       this.populateModelForSpell(contentElement);
     }
   }
 
   populateModelForEnemy(contentElement) {
-    const traits = Object.keys(TRAITS).map(type => `
+    const traits = Object.keys(TRAITS)
+      .map(
+        (type) => `
       <li>${type} ${TRAITS[type]}</li>
-      `).join('');
+      `,
+      )
+      .join("");
 
-    const enemiesLevel2 = ENEMIES.filter(enemy => enemy.level === '2')
-      .map(enemy => this.generateEnemyHTML(enemy)).join('');
+    const enemiesLevel2 = ENEMIES.filter((enemy) => enemy.level === "2")
+      .map((enemy) => this.generateEnemyHTML(enemy))
+      .join("");
 
-    const enemiesLevel3 = ENEMIES.filter(enemy => enemy.level === '3')
-      .map(enemy => this.generateEnemyHTML(enemy)).join('');
+    const enemiesLevel3 = ENEMIES.filter((enemy) => enemy.level === "3")
+      .map((enemy) => this.generateEnemyHTML(enemy))
+      .join("");
 
-    const enemiesLevel4 = ENEMIES.filter(enemy => enemy.level === '4')
-      .map(enemy => this.generateEnemyHTML(enemy)).join('');
+    const enemiesLevel4 = ENEMIES.filter((enemy) => enemy.level === "4")
+      .map((enemy) => this.generateEnemyHTML(enemy))
+      .join("");
 
-    const enemiesLevel5 = ENEMIES.filter(enemy => enemy.level === '5')
-      .map(enemy => this.generateEnemyHTML(enemy)).join('');
+    const enemiesLevel5 = ENEMIES.filter((enemy) => enemy.level === "5")
+      .map((enemy) => this.generateEnemyHTML(enemy))
+      .join("");
 
     contentElement.innerHTML = `
     <div>
@@ -106,35 +114,43 @@ export class HelperDialogs {
   }
 
   generateEnemyHTML(enemy) {
-    const additionalEffects = enemy.when_battling?.map(effect => `
+    const additionalEffects = enemy.when_battling
+      ?.map(
+        (effect) => `
         <li>${effect}</li>
-        `).join('');
+        `,
+      )
+      .join("");
 
-    const additionalEffectsHTML = enemy.when_battling ? `
+    const additionalEffectsHTML = enemy.when_battling
+      ? `
       <li>
         <strong>Additional effects:</strong>
         <ul class="help-list">
           ${additionalEffects}
         </ul>
       </li>
-      ` : ``;
+      `
+      : ``;
 
     return `
-      <li>${enemy.name} (${enemy.traits.join(', ')})</li>
+      <li>${enemy.name} (${enemy.traits.join(", ")})</li>
       <ul class="help-list">
         <li><strong>Event:</strong> ${enemy.strike_event}</li>
         ${additionalEffectsHTML}
       </ul>
-      `
+      `;
   }
 
   populateModelForGear(contentElement) {
-    const cards = GEAR.map(gear => `
+    const cards = GEAR.map(
+      (gear) => `
       <li class="card">
         <div class="card-header">${gear.name}</div>
         <div class="card-body">${gear.description}</div>
       </li>
-      `).join('');
+      `,
+    ).join("");
 
     contentElement.innerHTML = `
       <ul>
@@ -144,10 +160,17 @@ export class HelperDialogs {
   }
 
   populateModelForHero(contentElement) {
-    const heroes = HEROES.map(hero => {
-      const virtues = hero.virtues.map(virtue => `
+    const heroes = HEROES.map((hero) => {
+      if (hero.virtues === undefined) {
+        console.log(`error for ${hero.name}`);
+      }
+      const virtues = hero.virtues
+        .map(
+          (virtue) => `
         <li>${virtue.name.toUpperCase()} - ${virtue.description}</li>
-        `).join('');
+        `,
+        )
+        .join("");
 
       return `
       <li><strong>${hero.name}</strong></li>
@@ -158,7 +181,8 @@ export class HelperDialogs {
           ${virtues}
         </ul>
       </ul>
-      `}).join('');
+      `;
+    }).join("");
 
     contentElement.innerHTML = `
       <ul class="help-list">
@@ -168,12 +192,14 @@ export class HelperDialogs {
   }
 
   populateModelForPotion(contentElement) {
-    const cards = POTIONS.map(potion => `
+    const cards = POTIONS.map(
+      (potion) => `
       <li class="card">
         <div class="card-header">${potion.name}</div>
         <div class="card-body">${potion.description}</div>
       </li>
-      `).join('');
+      `,
+    ).join("");
 
     contentElement.innerHTML = `
       <ul>
@@ -183,12 +209,14 @@ export class HelperDialogs {
   }
 
   populateModelForSpell(contentElement) {
-    const cards = SPELLS.map(spell => `
+    const cards = SPELLS.map(
+      (spell) => `
       <li class="card">
         <div class="card-header">${spell.name} (${spell.type})</div>
         <div class="card-body">${spell.description}</div>
       </li>
-      `).join('');
+      `,
+    ).join("");
 
     contentElement.innerHTML = `
       <ul>
