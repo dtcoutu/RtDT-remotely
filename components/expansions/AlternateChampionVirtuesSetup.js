@@ -1,4 +1,4 @@
-import { ALTERNATE_CHAMPION_VIRTUES } from "../../data/alternate_virtues.js";
+import { ALTERNATE_CHAMPION_VIRTUES, DEFAULT_VIRTUE_CHOICE } from "../../data/alternate_virtues.js";
 
 export class AlternateChampionVituresSetup {
   constructor(expansionModel, heroModel) {
@@ -53,7 +53,8 @@ export class AlternateChampionVituresSetup {
       <div>
         <label>
           <select data-action="select">
-            <option value="">${this.#defaultVirtueName()} (default)</option>
+            <option value="">---</option>
+            <option value="${DEFAULT_VIRTUE_CHOICE}">${this.#defaultVirtueName()} (default)</option>
             ${alternateOptionsHTML}
           </select>
         </label>
@@ -75,12 +76,23 @@ export class AlternateChampionVituresSetup {
     const selector = this.#setupElement().querySelector("select");
 
     if (selector) {
-      selector.value = this.heroModel.kingdom?.alternateId ?? "";
+      const kingdom = this.heroModel.kingdom;
+      selector.value = kingdom?.alternateId ?? (kingdom?.keptDefault ? DEFAULT_VIRTUE_CHOICE : "");
     }
   }
 
   valid() {
-    return true;
+    return this.invalidMessage() === null;
+  }
+
+  invalidMessage() {
+    const kingdom = this.heroModel.kingdom;
+
+    if (this.enabled() && kingdom && !kingdom.alternateId && !kingdom.keptDefault) {
+      return "Choose a champion virtue for your home kingdom.";
+    }
+
+    return null;
   }
 
   #restoreDefaults() {

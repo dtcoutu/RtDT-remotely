@@ -47,15 +47,12 @@
 
             <fieldset id="expansion-options">
               <legend><strong>Expansions to use</strong></legend>
-              <label>
+              <div id="expansion-selector">
                 Alliances or Covenant:
-                <select id="expansion-selector" data-action="select">
-                  <option value="" selected>---</option>
-                  <option value="none">Neither</option>
-                  <option value="alliances">Alliances</option>
-                  <option value="covenant">Covenant</option>
-                </select>
-              </label>
+                <label><input type="radio" name="expansion" value="none" checked />Neither</label>
+                <label><input type="radio" name="expansion" value="alliances" />Alliances</label>
+                <label><input type="radio" name="expansion" value="covenant" />Covenant</label>
+              </div>
               <div>
                 <label>
                   <input type="checkbox" id="alternate-virtues-checkbox" data-action="toggle" />
@@ -608,7 +605,8 @@
             <a class="helper" data-action="open-dialog" data-id="helper-dialog" data-type="gear">(see details)</a>
           </h2>
           <button id="gear-select" data-action="select">Select Gear</button>
-          <select id="gear-selector" class="hidden"></select>          <button id="gear-add" class="hidden" data-action="add">Add</button>
+          <select id="gear-selector" class="hidden"></select>
+          <button id="gear-add" class="hidden" data-action="add">Add</button>
           <button id="gear-cancel" class="hidden" data-action="cancel">Cancel</button>
           <ul id="gear-list" class="card-list"></ul>
         </section>

@@ -1,4 +1,4 @@
-import { ALTERNATE_CHAMPION_VIRTUES } from "../data/alternate_virtues.js";
+import { ALTERNATE_CHAMPION_VIRTUES, DEFAULT_VIRTUE_CHOICE } from "../data/alternate_virtues.js";
 import { REGIONS } from "../data/regions.js";
 import { Metadata } from "./Metadata.js";
 
@@ -41,8 +41,13 @@ export class Kingdom {
     regionVirtueElement.innerHTML = regionVirtueHTML.trim();
   }
 
+  // An empty alternateId means no choice yet; DEFAULT_VIRTUE_CHOICE means the
+  // region's own virtue was chosen explicitly.
   replaceVirtue(alternateId) {
-    const source = alternateId
+    const keptDefault = alternateId === DEFAULT_VIRTUE_CHOICE;
+    const isAlternate = alternateId && !keptDefault;
+
+    const source = isAlternate
       ? ALTERNATE_CHAMPION_VIRTUES.find((virtue) => virtue.id === alternateId)
       : REGIONS.find((region) => region.id === this.id);
 
@@ -50,6 +55,7 @@ export class Kingdom {
     this.type = source.type;
     this.description = source.description;
     this.system = source.system;
-    this.alternateId = alternateId || undefined;
+    this.alternateId = isAlternate ? alternateId : undefined;
+    this.keptDefault = keptDefault;
   }
 }

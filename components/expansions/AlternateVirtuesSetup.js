@@ -1,4 +1,4 @@
-import { ALTERNATE_LOCKED_VIRTUES } from "../../data/alternate_virtues.js";
+import { ALTERNATE_LOCKED_VIRTUES, DEFAULT_VIRTUE_CHOICE } from "../../data/alternate_virtues.js";
 
 // An add-on expansion setup: it can be used alongside any other expansion, so it
 // only manages its own section and decides for itself whether to show.
@@ -58,15 +58,17 @@ export class AlternateVirtuesSetup {
 
     const slotsHTML = slots
       .map((slot) => {
-        const firstOption = this.heroModel.isPlaceholderSlot(slot.id)
-          ? "Choose an alternate virtue"
-          : `${this.#defaultVirtueName(slot.id)} (default)`;
+        // Placeholder slots have no default of their own to keep.
+        const defaultOption = this.heroModel.isPlaceholderSlot(slot.id)
+          ? ""
+          : `<option value="${DEFAULT_VIRTUE_CHOICE}">${this.#defaultVirtueName(slot.id)} (default)</option>`;
 
         return `
         <div>
           <label>
             <select data-action="select" data-slot="${slot.id}">
-              <option value="">${firstOption}</option>
+              <option value="">---</option>
+              ${defaultOption}
               ${alternateOptionsHTML}
             </select>
           </label>
@@ -91,7 +93,7 @@ export class AlternateVirtuesSetup {
       const selector = this.#setupElement().querySelector(`[data-slot="${slot.id}"]`);
 
       if (selector) {
-        selector.value = slot.alternateId ?? "";
+        selector.value = slot.alternateId ?? (slot.keptDefault ? DEFAULT_VIRTUE_CHOICE : "");
       }
     });
   }
@@ -103,9 +105,10 @@ export class AlternateVirtuesSetup {
   invalidMessage() {
     const slots = this.#swappableSlots();
 
-    const unfilled = slots.some((slot) => this.heroModel.isPlaceholderSlot(slot.id) && !slot.alternateId);
+    // Placeholder slots can't keep a default, so they need a real alternate.
+    const unfilled = slots.some((slot) => !slot.alternateId && !slot.keptDefault);
     if (unfilled) {
-      return "Choose an alternate virtue for each of your hero's extra virtues.";
+      return "Choose a virtue for each of your hero's locked virtue slots.";
     }
 
     const chosen = slots.map((slot) => slot.alternateId).filter((id) => id);
@@ -133,7 +136,7 @@ export class AlternateVirtuesSetup {
   // those don't depend on the expansion.
   #restoreDefaults() {
     this.heroModel.virtues
-      .filter((slot) => slot.alternateId && !this.heroModel.isPlaceholderSlot(slot.id))
+      .filter((slot) => (slot.alternateId || slot.keptDefault) && !this.heroModel.isPlaceholderSlot(slot.id))
       .forEach((slot) => this.heroModel.replaceVirtue(slot.id, ""));
   }
 

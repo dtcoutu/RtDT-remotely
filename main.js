@@ -40,7 +40,7 @@ function resetGame() {
 }
 
 function startGame() {
-  if (!heroModel.valid() || gameStateModel.expansion === "") {
+  if (!heroModel.valid()) {
     alert("You must select a hero, a home kingdom, and indicate any expansion usage.");
     return;
   }

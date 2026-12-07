@@ -28,7 +28,6 @@ export class ExpansionSetup {
       new NewGearSetup(expansionModel),
     ];
 
-    this.populateExpansionSelector();
     this.addSelectorListener();
     this.addExpansionSetupListener();
   }
@@ -42,28 +41,10 @@ export class ExpansionSetup {
 
   addSelectorListener() {
     this.#getExpansionSelectorElement().addEventListener("change", (e) => {
-      const selector = e.target.closest("#expansion-selector");
-
-      if (selector.dataset.action === "select") {
+      if (e.target.name === "expansion") {
         this.expansionModel.setExpansion(e.target.value);
         this.specificExpansion();
       }
-    });
-  }
-
-  populateExpansionSelector() {
-    const selector = this.#getExpansionSelectorElement();
-
-    if (selector.children.length > 1) {
-      // Avoid populating the selector more than once.
-      return;
-    }
-
-    ExpansionSetup.EXPANSIONS.forEach((expansion) => {
-      let opt = document.createElement("option");
-      opt.value = expansion;
-      opt.textContent = expansion.charAt(0).toUpperCase() + expansion.slice(1);
-      selector.append(opt);
     });
   }
 
@@ -85,7 +66,13 @@ export class ExpansionSetup {
   }
 
   updateExpansionSelectorValues() {
-    this.#getExpansionSelectorElement().value = this.expansionModel.expansion;
+    const radio = this.#getExpansionSelectorElement().querySelector(
+      `input[name="expansion"][value="${this.expansionModel.expansion}"]`,
+    );
+
+    if (radio) {
+      radio.checked = true;
+    }
 
     this.specificExpansion();
 

@@ -14,7 +14,7 @@ export class Expansion extends Storable {
   _alternateChampionVirtues = false;
   _newGear = false;
   _gearIds = [];
-  _expansion = "";
+  _expansion = Expansion.NO_EXPANSION;
   _details;
 
   constructor() {
@@ -27,7 +27,7 @@ export class Expansion extends Storable {
     this._alternateChampionVirtues = data._alternateChampionVirtues ?? false;
     this._newGear = data._newGear ?? false;
     this._gearIds = data._gearIds ?? [];
-    this.setExpansion(data._expansion, data._details);
+    this.setExpansion(data._expansion || Expansion.NO_EXPANSION, data._details);
 
     this.addListener();
   }
@@ -136,7 +136,7 @@ export class Expansion extends Storable {
     this._alternateChampionVirtues = false;
     this._newGear = false;
     this._gearIds = [];
-    this._expansion = "";
+    this._expansion = Expansion.NO_EXPANSION;
     this._details = null;
 
     const containerElement = this.#getExpansionDetailsElement();
@@ -172,9 +172,5 @@ export class Expansion extends Storable {
 
   #getExpansionDetailsElement() {
     return document.getElementById("expansion-details");
-  }
-
-  #getSelectorElement() {
-    return document.getElementById("expansion-selector");
   }
 }

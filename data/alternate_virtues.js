@@ -1,3 +1,7 @@
+// Selector value for explicitly keeping a slot's default virtue. An empty value
+// means no choice has been made yet.
+export const DEFAULT_VIRTUE_CHOICE = "default";
+
 export const ALTERNATE_CHAMPION_VIRTUES = [
   {
     id: "champion-of-highlands",
