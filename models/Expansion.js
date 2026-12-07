@@ -1,6 +1,7 @@
 import { AlliancesExpansion } from "./expansions/AlliancesExpansion.js";
 import { CovenantExpansion } from "./expansions/CovenantExpansion.js";
 import { Storable } from "./Storable.js";
+import { BASE_GEAR_IDS } from "../data/gear.js";
 
 export class Expansion extends Storable {
   static NO_EXPANSION = "none";
@@ -11,6 +12,8 @@ export class Expansion extends Storable {
 
   _alternateVirtues = false;
   _alternateChampionVirtues = false;
+  _newGear = false;
+  _gearIds = [];
   _expansion = "";
   _details;
 
@@ -22,6 +25,8 @@ export class Expansion extends Storable {
     // Must be set before setExpansion, which writes storage.
     this._alternateVirtues = data._alternateVirtues ?? false;
     this._alternateChampionVirtues = data._alternateChampionVirtues ?? false;
+    this._newGear = data._newGear ?? false;
+    this._gearIds = data._gearIds ?? [];
     this.setExpansion(data._expansion, data._details);
 
     this.addListener();
@@ -47,6 +52,33 @@ export class Expansion extends Storable {
   set alternateChampionVirtues(value) {
     this._alternateChampionVirtues = value;
     this.updateStorage();
+  }
+
+  get newGear() {
+    return this._newGear;
+  }
+  set newGear(value) {
+    this._newGear = value;
+    this.updateStorage();
+  }
+
+  // The gear chosen by the host when new gear is included.
+  get gearIds() {
+    return this._gearIds;
+  }
+  set gearIds(value) {
+    this._gearIds = value;
+    this.updateStorage();
+  }
+
+  // The gear in this game: the base game's gear, unless new gear is included,
+  // then whatever the host chose.
+  availableGearIds() {
+    if (this._newGear) {
+      return this._gearIds;
+    }
+
+    return BASE_GEAR_IDS;
   }
 
   set expansion(value) {
@@ -101,6 +133,9 @@ export class Expansion extends Storable {
     }
 
     this._alternateVirtues = false;
+    this._alternateChampionVirtues = false;
+    this._newGear = false;
+    this._gearIds = [];
     this._expansion = "";
     this._details = null;
 

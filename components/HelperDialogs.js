@@ -3,6 +3,7 @@ import { GEAR } from "../data/gear.js";
 import { HEROES } from "../data/heroes.js";
 import { POTIONS } from "../data/potions.js";
 import { SPELLS } from "../data/spells.js";
+import { Metadata } from "../models/Metadata.js";
 
 export class HelperDialogs {
   constructor() {
@@ -143,7 +144,12 @@ export class HelperDialogs {
   }
 
   populateModelForGear(contentElement) {
-    const cards = GEAR.map(
+    // Once a game has started, only show the gear in it. Before then, show all
+    // of it to help the host choose.
+    const availableGear = new Metadata().availableGear;
+    const gearList = availableGear.length > 0 ? GEAR.filter((gear) => availableGear.includes(gear.id)) : GEAR;
+
+    const cards = gearList.map(
       (gear) => `
       <li class="card">
         <div class="card-header">${gear.name}</div>

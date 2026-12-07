@@ -2,6 +2,7 @@ import { AlliancesExpansionSetup } from "./expansions/AlliancesExpansionSetup.js
 import { CovenantExpansionSetup } from "./expansions/CovenantExpansionSetup.js";
 import { AlternateVirtuesSetup } from "./expansions/AlternateVirtuesSetup.js";
 import { AlternateChampionVituresSetup } from "./expansions/AlternateChampionVirtuesSetup.js";
+import { NewGearSetup } from "./expansions/NewGearSetup.js";
 
 export class ExpansionSetup {
   static NO_EXPANSION = "none";
@@ -24,6 +25,7 @@ export class ExpansionSetup {
     this.addOnSetups = [
       new AlternateVirtuesSetup(expansionModel, heroModel),
       new AlternateChampionVituresSetup(expansionModel, heroModel),
+      new NewGearSetup(expansionModel),
     ];
 
     this.populateExpansionSelector();

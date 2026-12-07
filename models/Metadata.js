@@ -10,6 +10,8 @@ export class Metadata extends Storable {
   endOfTurn = [];
   endOfMonth = [];
   allowedSpells = [];
+  // Ids of the gear in this game, set at Start. Empty before then.
+  availableGear = [];
 
   constructor() {
     super();
@@ -27,6 +29,7 @@ export class Metadata extends Storable {
     this.endOfTurn = data.endOfTurn;
     this.endOfMonth = data.endOfMonth;
     this.allowedSpells = data.allowedSpells;
+    this.availableGear = data.availableGear ?? [];
 
     this.addListener();
   }
@@ -198,7 +201,13 @@ export class Metadata extends Storable {
       endOfTurn: this.endOfTurn,
       endOfMonth: this.endOfMonth,
       allowedSpells: this.allowedSpells,
+      availableGear: this.availableGear,
     };
+  }
+
+  setAvailableGear(gearIds) {
+    this.availableGear = [...gearIds];
+    this.updateStorage();
   }
 
   start() {
@@ -229,6 +238,7 @@ export class Metadata extends Storable {
     this.endOfTurn = [];
     this.endOfMonth = [];
     this.allowedSpells = [];
+    this.availableGear = [];
 
     this.updateStorage();
 

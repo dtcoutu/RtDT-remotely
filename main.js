@@ -66,6 +66,7 @@ function startGame() {
     return;
   }
 
+  metadataModel.setAvailableGear(expansionModel.availableGearIds());
   countersModel.begin(heroModel);
 
   gameStateModel.started = "true";
