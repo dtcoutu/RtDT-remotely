@@ -138,7 +138,9 @@ const clever_tinkerer = {
       type: "virtue",
       description: "After you reinforce, spend a gear to upgrade another gear.",
       permanent: true,
-      system: {},
+      system: {
+        upgradeGear: true,
+      },
     },
     {
       id: "base-virtue-2",
@@ -165,14 +167,16 @@ const clever_tinkerer = {
       type: "virtue",
       description: "After you Battle or Quest, gain a gear and upgrade it for free.",
       active: false,
-      system: {},
+      system: {
+        upgradeGear: true,
+      },
     },
     {
       id: "additional-virtue-3",
       name: "Sprocket's Resonator",
       type: "virtue",
       description:
-        'At the start of your turn, gain 2 <img src=" / icons / warrior.png" title="warrior" alt="warrior" width="22" height="22" /> for each upgraded gear you have.',
+        'At the start of your turn, gain 2 <img src="/icons/warrior.png" title="warrior" alt="warrior" width="22" height="22" /> for each upgraded gear you have.',
       active: false,
       system: {},
     },
@@ -855,6 +859,7 @@ const undaunted_ageis = {
 export const HEROES = [
   archwright,
   brutal_warlord,
+  clever_tinkerer,
   devious_swindler,
   enlightened_ascetic,
   grizzled_mariner,

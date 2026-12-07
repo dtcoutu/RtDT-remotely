@@ -5,8 +5,7 @@ import { PotionCards } from "./cards/PotionCards.js";
 import { QuestItemCards } from "./cards/QuestItemCards.js";
 import { SpellCards } from "./cards/SpellCards.js";
 import { TreasureCards } from "./cards/TreasureCards.js";
-import { Metadata } from "./Metadata.js";
-import { Storable } from "./Storable.js";
+import { Metadata } from "./Metadata.js";import { Storable } from "./Storable.js";
 
 export class Cards extends Storable {
   companion;
@@ -71,6 +70,8 @@ export class Cards extends Storable {
       this.#selectCard(helper);
     } else if (action === 'add') {
       this.#addCard(helper);
+    } else if (action === 'cancel') {
+      this.#closeSelection(helper);
     } else if (action === 'remove') {
       helper.removeCard(card.dataset.cardId);
       this.updateStorage();
@@ -79,6 +80,13 @@ export class Cards extends Storable {
       this.updateStorage();
     } else if (action === 'use-charge') {
       helper.updateCharge(card.dataset.cardId, -1);
+      this.updateStorage();
+    } else if (action === 'upgrade') {
+      const upgradeId = card.querySelector('[data-role="upgrade-choice"]').value;
+      helper.upgradeCard(card.dataset.cardId, upgradeId);
+      this.updateStorage();
+    } else if (action === 'remove-upgrade') {
+      helper.removeUpgrade(card.dataset.cardId);
       this.updateStorage();
     }
   }
@@ -104,6 +112,14 @@ export class Cards extends Storable {
   }
 
   reset() {
+    // Clear what the previous game put on the page; render only ever appends.
+    Object.values(this).forEach((helper) => {
+      if (!helper) return;
+
+      helper.findListElement().replaceChildren();
+      this.#closeSelection(helper);
+    });
+
     this.companion = new CompanionCards();
     this.corruption = new CorruptionCards();
     this.gear = new GearCards();
@@ -123,15 +139,19 @@ export class Cards extends Storable {
   }
 
   #addCard(helper) {
-    const selector = helper.findSelector();
+    helper.addCard(helper.findSelector().value);
 
-    helper.addCard(selector.value);
-
-    selector.classList.add('hidden');
-    helper.findAddButton().classList.add('hidden');
-    helper.findSelectButton().classList.remove('hidden');
+    this.#closeSelection(helper);
 
     this.updateStorage();
+  }
+
+  // Back to just the Select button, used after Add and by Cancel.
+  #closeSelection(helper) {
+    helper.findSelector().classList.add('hidden');
+    helper.findAddButton().classList.add('hidden');
+    helper.findCancelButton().classList.add('hidden');
+    helper.findSelectButton().classList.remove('hidden');
   }
 
   #selectCard(helper) {
@@ -141,9 +161,7 @@ export class Cards extends Storable {
 
     selector.replaceChildren();
 
-    const postFilter = helper.allowMultiple ? (item) => item : (item) => this[helper.type].find((i) => i.id === item.id) === undefined
-
-    helper.cards.filter(postFilter).forEach(card => {
+    helper.cards.filter((item) => helper.canAdd(item)).forEach(card => {
       let opt = document.createElement('option');
       opt.value = card.id;
       opt.innerText = card.name;
@@ -152,5 +170,6 @@ export class Cards extends Storable {
 
     selector.classList.remove('hidden');
     helper.findAddButton().classList.remove('hidden');
+    helper.findCancelButton().classList.remove('hidden');
   }
 }

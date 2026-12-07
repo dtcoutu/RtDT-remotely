@@ -35,12 +35,28 @@ export class CardArray extends Array {
     } else {
       this.push(card);
       this.renderCard(card);
-      new Metadata().add(card);
+      new Metadata().add(this.metadataSource(card));
     }
   }
 
-  removeCard(cardId) {
-    const index = this.findIndex(card => card.id === cardId);
+  // Whether a card can be offered in the selector, given the cards already held.
+  canAdd(item) {
+    return this.allowMultiple || !this.some((card) => card.id === item.id);
+  }
+
+  // What identifies a held card on the page and in the Metadata. Card types
+  // that can hold separate copies of one card override this.
+  cardKey(card) {
+    return card.id;
+  }
+
+  // What is registered with the Metadata for a held card.
+  metadataSource(card) {
+    return card;
+  }
+
+  removeCard(cardKey) {
+    const index = this.findIndex(card => this.cardKey(card) === cardKey);
 
     if (index === -1) return;
 
@@ -52,7 +68,7 @@ export class CardArray extends Array {
     } else {
       this.splice(index, 1);
       this.removeRenderedCard(card);
-      new Metadata().remove(card);
+      new Metadata().remove(this.metadataSource(card));
 
       if (this.cards.length === 1) {
         this.findSelectButton.removeAttribute('disabled');
@@ -60,8 +76,8 @@ export class CardArray extends Array {
     }
   }
 
-  updateCharge(cardId, chargeChange) {
-    const index = this.findIndex(card => card.id === cardId);
+  updateCharge(cardKey, chargeChange) {
+    const index = this.findIndex(card => this.cardKey(card) === cardKey);
 
     if (index === -1) return;
 
@@ -83,10 +99,24 @@ export class CardArray extends Array {
   }
 
   renderCard(card) {
-    const listElement = this.findListElement();
+    this.findListElement().appendChild(this.buildCardElement(card));
+  }
 
-    const cardElement = this.#createElementFromHTML(`
-    <li id="${card.type}-${card.id}" class="card" data-card-id="${card.id}" data-card-type="${card.type}">
+  // Re-render a held card in place, e.g. after it changed.
+  replaceRenderedCard(card) {
+    const oldElement = document.getElementById(this.elementId(card));
+    const newElement = this.buildCardElement(card);
+
+    if (oldElement.classList.contains('highlight')) {
+      newElement.classList.add('highlight');
+    }
+
+    oldElement.replaceWith(newElement);
+  }
+
+  buildCardElement(card) {
+    return this.#createElementFromHTML(`
+    <li id="${this.elementId(card)}" class="card" data-card-id="${this.cardKey(card)}" data-card-type="${card.type}">
       <div class="card-header">
         <button data-action="remove">X</button>
         <span>${card.name}</span>
@@ -97,8 +127,6 @@ export class CardArray extends Array {
       </div>
     </li>
     `);
-
-    listElement.appendChild(cardElement);
   }
 
   cardHeader(_card) {
@@ -125,11 +153,15 @@ export class CardArray extends Array {
   }
 
   elementId(card) {
-    return this.type + '-' + card.id;
+    return this.type + '-' + this.cardKey(card);
   }
 
   findAddButton() {
     return document.getElementById(this.type + '-add');
+  }
+
+  findCancelButton() {
+    return document.getElementById(this.type + '-cancel');
   }
 
   findContainerElement() {

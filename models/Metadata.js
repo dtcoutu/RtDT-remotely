@@ -3,6 +3,9 @@ import { Storable } from "./Storable.js";
 export class Metadata extends Storable {
   static ALLOWED_TYPES = ["BEAST", "HUMANOID", "MAGIC", "MELEE", "STEALTH", "UNDEAD", "Wild"];
 
+  // Gear rules a virtue can grant through its system tags.
+  static GEAR_FLAGS = ["upgradeGear", "duplicateUpgradedGear"];
+
   static #instance = null;
 
   advantageCounters;
@@ -12,6 +15,8 @@ export class Metadata extends Storable {
   allowedSpells = [];
   // Ids of the gear in this game, set at Start. Empty before then.
   availableGear = [];
+  // For each gear flag, the ids of the sources granting it.
+  gearFlags = Metadata.#emptyGearFlags();
 
   constructor() {
     super();
@@ -30,6 +35,7 @@ export class Metadata extends Storable {
     this.endOfMonth = data.endOfMonth;
     this.allowedSpells = data.allowedSpells;
     this.availableGear = data.availableGear ?? [];
+    this.gearFlags = { ...Metadata.#emptyGearFlags(), ...data.gearFlags };
 
     this.addListener();
   }
@@ -127,6 +133,12 @@ export class Metadata extends Storable {
       this.allowedSpells.push(system.spells);
     }
 
+    for (const flag of Metadata.GEAR_FLAGS) {
+      if (system[flag] && !this.gearFlags[flag].includes(source.id)) {
+        this.gearFlags[flag].push(source.id);
+      }
+    }
+
     this.updateStorage();
     this.render();
   }
@@ -166,12 +178,31 @@ export class Metadata extends Storable {
       this.allowedSpells.splice(index, 1);
     }
 
+    for (const flag of Metadata.GEAR_FLAGS) {
+      if (system[flag]) {
+        this.gearFlags[flag] = this.gearFlags[flag].filter((id) => id !== source.id);
+      }
+    }
+
     this.updateStorage();
     this.render();
   }
 
   spellsAllowed() {
     return this.allowedSpells.length > 0;
+  }
+
+  canUpgradeGear() {
+    return this.gearFlags.upgradeGear.length > 0;
+  }
+
+  // Duplicate gear is allowed as long as all copies but one are upgraded.
+  allowsUpgradedDuplicates() {
+    return this.gearFlags.duplicateUpgradedGear.length > 0;
+  }
+
+  static #emptyGearFlags() {
+    return Object.fromEntries(Metadata.GEAR_FLAGS.map((flag) => [flag, []]));
   }
 
   #advantagesOf(system) {
@@ -202,6 +233,7 @@ export class Metadata extends Storable {
       endOfMonth: this.endOfMonth,
       allowedSpells: this.allowedSpells,
       availableGear: this.availableGear,
+      gearFlags: this.gearFlags,
     };
   }
 
@@ -239,6 +271,7 @@ export class Metadata extends Storable {
     this.endOfMonth = [];
     this.allowedSpells = [];
     this.availableGear = [];
+    this.gearFlags = Metadata.#emptyGearFlags();
 
     this.updateStorage();
 

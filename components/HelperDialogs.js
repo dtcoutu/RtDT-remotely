@@ -1,5 +1,5 @@
 import { ENEMIES, TRAITS } from "../data/enemies.js";
-import { GEAR } from "../data/gear.js";
+import { GEAR, GEAR_UPGRADES } from "../data/gear.js";
 import { HEROES } from "../data/heroes.js";
 import { POTIONS } from "../data/potions.js";
 import { SPELLS } from "../data/spells.js";
@@ -159,6 +159,30 @@ export class HelperDialogs {
     ).join("");
 
     contentElement.innerHTML = `
+      <ul>
+        ${cards}
+      </ul>
+      ${this.#gearUpgradesHTML()}
+      `;
+  }
+
+  // Upgrades are only listed when the hero can upgrade gear.
+  #gearUpgradesHTML() {
+    if (!new Metadata().canUpgradeGear()) {
+      return "";
+    }
+
+    const cards = GEAR_UPGRADES.map(
+      (upgrade) => `
+      <li class="card">
+        <div class="card-header">${upgrade.name}</div>
+        <div class="card-body">${upgrade.description}</div>
+      </li>
+      `,
+    ).join("");
+
+    return `
+      <h3>Upgrades</h3>
       <ul>
         ${cards}
       </ul>
